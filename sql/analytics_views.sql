@@ -1,9 +1,8 @@
--- Create analytics schema
+
 CREATE SCHEMA IF NOT EXISTS analytics;
 
-
 -- 1. Monthly revenue
--- Revenue means product item value,
+-- Revenue here means product item value,
 -- excluding freight charges.
 
 CREATE OR REPLACE VIEW analytics.monthly_revenue AS

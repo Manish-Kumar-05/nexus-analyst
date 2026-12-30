@@ -93,10 +93,29 @@ def ingest_table(filename: str, table_name: str):
 
     return row_count
 
+def drop_analytics_views():
+    """Remove analytics views before replacing staging tables."""
+
+    views = [
+        "analytics.monthly_revenue",
+        "analytics.category_revenue",
+        "analytics.order_status_summary",
+        "analytics.customer_state_summary",
+    ]
+
+    with engine.begin() as connection:
+        for view in views:
+            connection.execute(
+                text(f"DROP VIEW IF EXISTS {view}")
+            )
+
+    print("Existing analytics views removed successfully.")
 
 def main():
     print("Starting Nexus Analyst ETL pipeline")
 
+    drop_analytics_views()
+    
     with engine.begin() as connection:
         connection.execute(
             text("CREATE SCHEMA IF NOT EXISTS staging")
